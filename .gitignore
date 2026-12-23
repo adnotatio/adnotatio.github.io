@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+._*
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
+
+# Source recordings: only the rendered picture is published
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.flac
+*.ogg

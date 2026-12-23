@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>adnotatio: a self-hosted workbench for audio annotation</title>
+    <meta
+      name="description"
+      content="A self-hosted workbench for audio annotation. Listen to recordings, visualize their spectrograms, mark and label the sounds you identify, and export your annotations."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#212220" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="adnotatio: a self-hosted workbench for audio annotation" />
+    <meta
+      property="og:description"
+      content="A self-hosted workbench for audio annotation. Listen to recordings, visualize their spectrograms, mark and label the sounds you identify, and export your annotations."
+    />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="preload" as="image" type="image/webp" href="assets/img/spectrogram.webp" />
+    <script>
+      document.documentElement.className += " js";
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to Content</a>
+
+    <header class="bar">
+      <a class="brand" href="#top">
+        <span class="wordmark">adnotatio</span>
+        <span class="version">1.0.0</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#listen" data-nav="features">Features</a>
+        <a href="#architecture" data-nav="architecture">Architecture</a>
+        <a href="#quick-start" data-nav="quick-start">Quick Start</a>
+        <a class="nav-out" href="https://github.com/adnotatio/adnotatio" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path
+              d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+            />
+          </svg>
+          GitHub
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="chapters">
+        <div class="stage" aria-hidden="true">
+          <div class="stage-frame" id="stage">
+            <div class="stage-bar">
+              <span class="stage-file">field-recording.mp3</span>
+              <span class="stage-meta">48000 Hz · 1 (mono)</span>
+              <span class="stage-track"><span class="stage-fill" id="playbar"></span></span>
+              <span class="stage-clock"><span id="clock">00:00.00</span> <span class="stage-total">/ 00:04.00</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="copy">
+          <section class="chapter chapter-hero" id="top" data-chapter="hero">
+            <div class="pin">
+              <h1>adnotatio</h1>
+              <p class="lede">
+                A self-hosted workbench for audio annotation
+              </p>
+              <p>
+                adnotatio <span class="ipa">/a.noˈta.tʃo/</span> provides a dedicated workspace for audio analysis and annotation. Listen
+                to your recordings, visualize their spectrograms, mark and label the sounds you identify, and export your annotations when
+                you're done. Whether you're working independently or collaborating with a research team, adnotatio
+                supports shared collections and annotation review, which can help you organize and validate your work.
+              </p>
+              <div class="actions">
+                <a class="button button-primary" href="#quick-start">Run It Locally</a>
+                <a class="button" href="https://github.com/adnotatio/adnotatio" rel="noopener">View on GitHub</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="chapter" id="listen" data-chapter="listen">
+            <div class="pin">
+              <p class="eyebrow">Listen</p>
+              <h2>See the recording while you listen</h2>
+              <p>
+                A recording is shown with its spectrogram and its waveform. The server renders the spectrogram and
+                caches it for later views. Spectrogram defaults are set in the workspace settings.
+              </p>
+              <p>
+                Playback can be driven from the keyboard. <kbd>Space</kbd> plays, the arrow keys move through the audio,
+                and plus and minus zoom. On this page, scrolling stands in for those keys and moves the playhead through
+                four seconds of a field recording.
+              </p>
+              <p class="caption">The annotator, drawn as separate layers</p>
+            </div>
+          </section>
+
+          <section class="chapter" id="annotate" data-chapter="annotate">
+            <div class="pin">
+              <p class="eyebrow">Annotate</p>
+              <h2>Two shapes for marking a sound</h2>
+              <p>
+                An annotation is a time range, or a box that bounds a sound in both time and frequency. Photos can be
+                annotated as well, with a pixel span or a rectangle.
+              </p>
+              <p>
+                Labels come from a taxonomy tree that the workspace defines once, giving annotators a common set of
+                names. On the keyboard, <kbd>P</kbd>, <kbd>R</kbd> and <kbd>B</kbd> pick the tool and the keys
+                <kbd>1</kbd> to <kbd>9</kbd> assign a label. Resizing a shape can be undone and redone.
+              </p>
+              <p class="caption">A time range and a time-frequency box</p>
+            </div>
+          </section>
+
+          <section class="chapter" id="review" data-chapter="review">
+            <div class="pin">
+              <p class="eyebrow">Review</p>
+              <h2>Review annotations as a team</h2>
+              <p>
+                A reviewer goes through what others marked on the recording. An annotation can be accepted, rejected or
+                marked as uncertain, and the decision is recorded with it.
+              </p>
+              <p>
+                Uncertain is a state of its own, so doubt about a sound can be recorded as doubt. For a team that shares
+                a collection, review can help validate the work.
+              </p>
+              <p class="caption">The same recording, a second reading</p>
+            </div>
+          </section>
+
+          <section class="chapter" id="organize" data-chapter="organise">
+            <div class="pin">
+              <p class="eyebrow">Organize</p>
+              <h2>From one recording to the collection around it</h2>
+              <p>
+                A collection groups the recordings that are annotated together and has its own members. Files arrive by
+                upload, or from a folder on the server that is scanned on a schedule.
+              </p>
+              <p>
+                A campaign makes it possible to set a time window for the annotations, assign annotators and reviewers,
+                and fix a budget for the work. It can also open a dataset to public annotation, where people contribute
+                through an access link and do not need an account.
+              </p>
+              <p>
+                A study area places a collection on a map, down to the stations where recorders stand and the equipment
+                at each one.
+              </p>
+              <p class="caption">A collection and the recordings it holds</p>
+            </div>
+          </section>
+
+          <section class="chapter" id="automate" data-chapter="automate">
+            <div class="pin">
+              <p class="eyebrow">Automate</p>
+              <h2>Model suggestions for human review</h2>
+              <p>
+                Connect a compatible classification model to show its suggestions in the annotator, where a human can
+                confirm them.
+              </p>
+              <p>
+                The model sits behind a runner, a program that calls the instance to ask for work, so the machine it
+                runs on does not need to accept incoming connections.
+              </p>
+              <p class="caption">The runner asks for work and returns suggestions</p>
+            </div>
+          </section>
+
+          <section class="chapter" id="export" data-chapter="export">
+            <div class="pin">
+              <p class="eyebrow">Export</p>
+              <h2>Export annotations and generate clips</h2>
+              <p>
+                Annotations are exported as a ZIP file containing CSV, JSON and TXT files, which can be read with tools
+                such as pandas.
+              </p>
+              <p>
+                Clips can be generated from the annotations: each annotated sound is cut into its own audio file,
+                forming a new collection, which can then be used for tasks such as model training and classification.
+              </p>
+              <p class="caption">Annotation files, and clips in a new collection</p>
+            </div>
+          </section>
+
+          <section class="chapter" id="team" data-chapter="team">
+            <div class="pin">
+              <p class="eyebrow">Run a Team</p>
+              <h2>Roles, permissions and an activity record</h2>
+              <p>
+                Roles and permissions set what a person can do, with access scoped to assigned collections or to all
+                of them. People join by invitation or by an access request, and sign in with a password or, with an
+                SMTP server configured, a one-time code sent by email.
+              </p>
+              <p>
+                An audit trail records actions taken in the workspace and can be exported. Listening time and activity
+                metrics give an estimate of the time spent on a dataset, and in-app notifications can be addressed to
+                people or to roles.
+              </p>
+              <p class="caption">Annotators, reviewers and admins share one instance</p>
+            </div>
+          </section>
+
+          <section class="chapter" id="architecture" data-chapter="host">
+            <div class="pin">
+              <p class="eyebrow">Architecture</p>
+              <h2>A modular monolith on one host</h2>
+              <p>
+                The application is deployed as a unit. Inside, domains such as collections and annotations are
+                self-contained modules, and the build checks for imports across module boundaries. Frontend types are
+                generated from the API schemas, which helps catch mismatches at build time.
+              </p>
+              <p>
+                Python and Django serve the JSON API through django-ninja. Celery takes slow work, with Redis as its
+                queue. The interface is a React and TypeScript single-page app built with Vite. PostgreSQL with PostGIS
+                holds the data, and the audio sits in a folder on disk.
+              </p>
+              <p class="caption">The stack runs in Docker</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="quick" id="quick-start">
+        <div class="quick-inner">
+          <p class="eyebrow">Quick Start</p>
+          <div class="quick-text">
+            <h2>Run it on your own machine</h2>
+            <p>
+              You need <a href="https://docs.docker.com/get-docker/" rel="noopener">Docker</a> with Compose v2. The
+              example settings are intended for a local run.
+            </p>
+          </div>
+          <ol class="steps" role="list">
+            <li class="step">
+              <div class="step-head"><p class="step-caption">Clone the repository, copy the example settings and start the stack</p></div>
+              <div class="terminal">
+                <pre><code>git clone https://github.com/adnotatio/adnotatio.git
+cd adnotatio
+cp .env.example .env
+mkdir -p .data/media
+docker compose up --build</code></pre>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-head"><p class="step-caption">In a second terminal, create your account</p></div>
+              <div class="terminal">
+                <pre><code>docker compose exec api uv run python manage.py createsuperuser</code></pre>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-head"><p class="step-caption">Open the web app and sign in</p></div>
+              <div class="terminal">
+                <pre><code>http://localhost:3001</code></pre>
+              </div>
+            </li>
+          </ol>
+          <div class="quick-text quick-notes">
+            <p class="small">
+              The first run builds the application from source and creates the database, so it can take a few minutes.
+              Later starts tend to take seconds. Uploaded files are kept in <code>./.data/media</code> and the database
+              in a Docker volume. Both are stored outside the containers. Back them up as you would any other data.
+              Removing the Docker volume deletes the database. The web app is on port 3001 and the API on port 3000.
+            </p>
+            <p class="small">
+              adnotatio ships as source. For a server, you build the two production images yourself. Alongside them
+              you need PostgreSQL 16 with PostGIS and Redis 7. Files go on a persistent volume, and an HTTPS endpoint
+              sits in front of the web container. The installation section of the README lists the required settings.
+            </p>
+            <p class="small">
+              <a href="https://github.com/adnotatio/adnotatio#installation" rel="noopener"
+                >Read the Installation Notes</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <svg class="foot-word" viewBox="5 0 947 151" aria-hidden="true" focusable="false">
+        <text x="0" y="147" textLength="962.8" lengthAdjust="spacingAndGlyphs">adnotatio.</text>
+      </svg>
+    </footer>
+
+    <script defer src="assets/js/kit.js"></script>
+    <script defer src="assets/js/recording.js"></script>
+    <script defer src="assets/js/spectrogram.js"></script>
+    <script defer src="assets/js/stage.js"></script>
+    <script defer src="assets/js/scenes/record.js"></script>
+    <script defer src="assets/js/scenes/workbench.js"></script>
+    <script defer src="assets/js/scenes/organise.js"></script>
+    <script defer src="assets/js/scenes/automate.js"></script>
+    <script defer src="assets/js/scenes/team.js"></script>
+    <script defer src="assets/js/scenes/host.js"></script>
+    <script defer src="assets/js/site.js"></script>
+  </body>
+</html>

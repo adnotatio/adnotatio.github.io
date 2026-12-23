@@ -1,0 +1,1168 @@
+/* The page borrows the application's dark palette token for token, so the site
+   and the product read as one object. */
+:root {
+  color-scheme: dark;
+
+  --bg: #191a19;
+  --panel: #212220;
+  --raised: #2c2d2a;
+  --pane: #1d1e1c;
+
+  --line: #34352f;
+  --hair: #2a2b28;
+  --hover: #282926;
+  --btn-line: #3a3b36;
+  --active-line: #4d4e47;
+
+  --text: #ebe8e1;
+  --text3: #cdcac2;
+  --text4: #b3afa7;
+  --muted2: #7e7a73;
+  --faint: #6d6a64;
+
+  --accent: #4c7fc0;
+  --positive: #4f9a6a;
+  --caution: #8d7a2a;
+  --play: #d59367;
+  --wave: #7e8b9c;
+
+  --font-ui: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* The application sets machine output in its one typeface. Shell commands
+     are the exception here: they are copied character by character. */
+  --font-code: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --header-height: 54px;
+  --radius: 6px;
+  --radius-control: 7px;
+  --radius-card: 8px;
+  --gutter: clamp(20px, 5vw, 84px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  /* Anchors would otherwise land under the fixed header. */
+  scroll-padding-top: calc(var(--header-height) + 8px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text3);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 1.6;
+  /* Equal-width digits, so the clock does not jitter while it counts. */
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* The underline is what tells a link from the words around it, which are
+   nearly its colour, so it is drawn as bright as quiet text. */
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--text4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--text);
+}
+
+/* Read out by a screen reader and never shown. */
+.unseen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: rgba(76, 127, 192, 0.38);
+  color: var(--text);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--active-line) transparent;
+}
+
+.skip {
+  position: fixed;
+  left: 12px;
+  top: 10px;
+  z-index: 40;
+  padding: 7px 12px;
+  border: 1px solid var(--btn-line);
+  border-radius: var(--radius-control);
+  background: var(--raised);
+  font-size: 14px;
+  text-decoration: none;
+  transform: translateY(-64px);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--header-height);
+  padding: 0 clamp(16px, 2.4vw, 28px);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  text-decoration: none;
+}
+
+/* The wordmark and the build beside it, as the application's header sets them. */
+.wordmark {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.version {
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  color: var(--text4);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav a {
+  padding: 6px 11px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--text4);
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.nav a:hover,
+.nav a[aria-current="true"] {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.nav .nav-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 8px;
+  border: 1px solid var(--btn-line);
+  color: var(--text);
+}
+
+.nav-out svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.nav .nav-out:hover {
+  border-color: var(--active-line);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--btn-line);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.button:hover {
+  background: var(--hover);
+  border-color: var(--active-line);
+}
+
+.button-primary {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.button-primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Without scripting there is no drawing, so the copy is the page: one column,
+   no pinned pane, no empty viewport between chapters. */
+.stage {
+  display: none;
+}
+
+.chapter {
+  padding: 72px var(--gutter);
+}
+
+.pin {
+  max-width: 31rem;
+}
+
+.chapter:first-child {
+  padding-top: calc(var(--header-height) + 72px);
+}
+
+.js .chapters {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+/* The pane unpins when this column ends. The space after the last chapter is
+   what keeps it pinned until that chapter has passed the reading line, so the
+   finished drawing rests instead of leaving half way through. */
+.js .copy {
+  grid-column: 1;
+  grid-row: 1;
+  padding-bottom: calc((100vh - var(--header-height)) / 2);
+}
+
+.js .stage {
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  height: calc(100svh - var(--header-height));
+  padding: 16px 16px 16px 0;
+}
+
+/* The drawing sits in a pane framed like the application's spectrogram pane:
+   a rule and a radius, no shadow. */
+.stage-frame {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--pane);
+}
+
+.stage-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 40px;
+  padding: 0 14px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 12px;
+  color: var(--text4);
+  white-space: nowrap;
+}
+
+.stage-file {
+  color: var(--text3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stage-track {
+  flex: 1 1 60px;
+  min-width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--active-line);
+  overflow: hidden;
+}
+
+/* Scaled, not resized: the fill follows the scroll on the compositor. */
+.stage-fill {
+  display: block;
+  height: 100%;
+  background: var(--play);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.stage-clock {
+  color: var(--text);
+}
+
+.stage-total {
+  color: var(--text4);
+}
+
+/* A chapter is as long as its drawing needs. For the extra length the words
+   are held in the window, so they can be read while the scroll drives the
+   drawing, and then move on. They are held by their foot: a block taller than
+   the window keeps its last lines in view, and one that fits is as tall as
+   the window, so its words rest in the middle. */
+.js .chapter {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: calc(var(--span, 1) * 100vh);
+  padding: 0 var(--gutter);
+}
+
+/* At the top of the page the copy starts one header's height under what is
+   pinned over it: the header itself, or the pane where it is stacked. */
+.js .chapter:first-child {
+  padding-top: var(--header-height);
+}
+
+.js .pin {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  padding: 40px 0;
+}
+
+/* A short window: the words are set tighter, so that the first screen still
+   ends with its buttons and a chapter is held whole more often. */
+@media (min-width: 900px) and (max-height: 760px) {
+  .js .pin {
+    padding: 16px 0;
+  }
+
+  .chapter-hero .lede {
+    margin-top: 16px;
+  }
+
+  .chapter-hero .actions {
+    margin-top: 24px;
+  }
+}
+
+#listen {
+  --span: 1.2;
+}
+
+#annotate {
+  --span: 1.5;
+}
+
+#review {
+  --span: 1.3;
+}
+
+#organize {
+  --span: 1.6;
+}
+
+#automate {
+  --span: 1.4;
+}
+
+#export {
+  --span: 1.6;
+}
+
+#team {
+  --span: 1.5;
+}
+
+#architecture {
+  --span: 1.4;
+}
+
+/* A link to a chapter lands on its resting frame: half way through the length
+   for which the words are held. Only where the header shows those links and
+   the window is tall enough for the words to be held whole. */
+@media (min-width: 900px) and (min-height: 640px) {
+  .js .chapter {
+    scroll-margin-top: calc((var(--span, 1) * 100vh - 100vh + var(--header-height)) / -2 - 8px);
+  }
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text4);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--play);
+}
+
+/* Sized by the window's height as well as its width, and small enough for
+   the column to set it in three lines: the first screen has to end with its
+   buttons in a window that is wide and short. */
+h1 {
+  font-size: clamp(36px, min(4vw, 6.5vh), 58px);
+  font-weight: 500;
+  line-height: 1.06;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(27px, 2.7vw, 38px);
+  font-weight: 500;
+  line-height: 1.14;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.lede {
+  margin-top: 24px;
+  font-size: clamp(18px, 1.45vw, 20px);
+  line-height: 1.55;
+  color: var(--text3);
+  text-wrap: pretty;
+}
+
+.chapter p + p,
+.chapter h2 + p {
+  margin-top: 18px;
+}
+
+.chapter p {
+  text-wrap: pretty;
+}
+
+/* The pronunciation is an aside, so it sits a step below the sentence. */
+.ipa {
+  color: #98948c;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+/* A key as the application's buttons show a shortcut: a bordered chip in the
+   interface face. */
+kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 1px 6px;
+  border: 1px solid var(--btn-line);
+  border-bottom-color: var(--active-line);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 0.8em;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* A path or a file name inside a sentence. */
+p code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--font-code);
+  font-size: 0.84em;
+  white-space: nowrap;
+}
+
+.quick p code {
+  background: var(--bg);
+}
+
+/* A caption names the drawing beside it, and without scripting there is none. */
+.caption {
+  display: none;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text4);
+}
+
+.js .caption {
+  display: block;
+}
+
+/* The section below the drawing keeps its two columns, so the commands start
+   on the line where the pane did. It is at least as tall as the window under
+   the header: the page then scrolls until the pane has left, where a shorter
+   section would stop it with the foot of the pane still in view. */
+.quick {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  padding: clamp(72px, 9vw, 128px) 0;
+}
+
+/* In the document the commands stand between the introduction and the notes,
+   the order in which one column reads and the Tab key moves. Beside them in
+   two columns, the second row takes whatever height the commands still need,
+   so the notes follow the introduction directly. The eyebrow has a row of its
+   own, and the first step shares its baseline with the title below it. */
+.quick-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto auto 1fr;
+}
+
+.quick-inner > .eyebrow {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 0 var(--gutter);
+}
+
+.quick-text {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: first baseline;
+  padding: 0 var(--gutter);
+}
+
+.quick-notes {
+  grid-row: 3;
+  align-self: start;
+}
+
+.quick-text > * {
+  max-width: 31rem;
+}
+
+.quick-text p {
+  margin-top: 18px;
+  text-wrap: pretty;
+}
+
+.quick-text p.small {
+  font-size: 15px;
+  color: var(--text4);
+}
+
+/* The explicit column lets a long command scroll inside its block instead of
+   widening the page. */
+.steps {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: first baseline;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 26px;
+  width: 100%;
+  min-width: 0;
+  max-width: 760px;
+  margin: 0;
+  padding: 0 16px 0 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  min-width: 0;
+  counter-increment: step;
+}
+
+.step-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 28px;
+  margin-bottom: 10px;
+}
+
+.step-caption {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text4);
+}
+
+.step-caption::before {
+  content: counter(step) ".";
+  flex: none;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.terminal {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.terminal pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-family: var(--font-code);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--text);
+  white-space: pre;
+}
+
+.terminal code {
+  font-family: inherit;
+}
+
+.copy-button {
+  flex: none;
+  min-width: 62px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--btn-line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text4);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.copy-button:hover {
+  border-color: var(--active-line);
+  color: var(--text);
+}
+
+/* The drawing. Strokes ignore the camera's scale, so every rule stays a
+   hairline at any zoom, like the borders of the interface. */
+.stage-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stage-svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.stage-svg text {
+  font-family: var(--font-ui);
+  fill: var(--text4);
+}
+
+/* Text lying in the drawing changes size with the camera on every frame.
+   WebKit lays hinted text out again at each new size, which costs more than
+   the rest of the frame; drawn as plain outlines it only scales. Hinting has
+   nothing to hold on to on a slanted plane anyway. */
+.stage-svg .world text {
+  text-rendering: geometricPrecision;
+}
+
+.face {
+  stroke: var(--active-line);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.face-top {
+  fill: var(--raised);
+}
+
+.face-left {
+  fill: var(--panel);
+}
+
+.face-right {
+  fill: #1a1b1a;
+}
+
+.sheet {
+  fill: var(--panel);
+  stroke: var(--active-line);
+  stroke-width: 1;
+}
+
+.glass {
+  fill: var(--text);
+  fill-opacity: 0.04;
+  stroke: var(--active-line);
+  stroke-width: 1;
+}
+
+.plate-edge {
+  fill: none;
+  stroke: var(--active-line);
+  stroke-width: 1;
+}
+
+.rule {
+  fill: none;
+  stroke: var(--active-line);
+  stroke-width: 1;
+}
+
+.rule-soft {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.rule-dash {
+  fill: none;
+  stroke: var(--active-line);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.tick {
+  font-size: 10px;
+}
+
+/* Composable paint for scene artwork: one class for the fill, one for the
+   stroke. Scenes carry no colours of their own. */
+.fill-none {
+  fill: none;
+}
+
+.fill-bg {
+  fill: var(--bg);
+}
+
+.fill-pane {
+  fill: var(--pane);
+}
+
+.fill-panel {
+  fill: var(--panel);
+}
+
+.fill-raised {
+  fill: var(--raised);
+}
+
+.fill-line {
+  fill: var(--line);
+}
+
+.fill-quiet {
+  fill: var(--text4);
+}
+
+.fill-text {
+  fill: var(--text);
+}
+
+.fill-accent {
+  fill: var(--accent);
+}
+
+.fill-insect {
+  fill: #8d9a3a;
+}
+
+.fill-positive {
+  fill: var(--positive);
+}
+
+.fill-play {
+  fill: var(--play);
+}
+
+.fill-caution {
+  fill: var(--caution);
+}
+
+.tint {
+  fill-opacity: 0.12;
+}
+
+.ink {
+  stroke: var(--active-line);
+  stroke-width: 1;
+}
+
+.ink-soft {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.ink-hair {
+  stroke: var(--hair);
+  stroke-width: 1;
+}
+
+.ink-quiet {
+  stroke: var(--faint);
+  stroke-width: 1;
+}
+
+.ink-text {
+  stroke: var(--text4);
+  stroke-width: 1;
+}
+
+.ink-accent {
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.ink-positive {
+  stroke: var(--positive);
+  stroke-width: 1;
+}
+
+.ink-play {
+  stroke: var(--play);
+  stroke-width: 1;
+}
+
+.ink-caution {
+  stroke: var(--caution);
+  stroke-width: 1;
+}
+
+.thick {
+  stroke-width: 1.5;
+}
+
+.dash {
+  stroke-dasharray: 2 4;
+}
+
+.round {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Text lying on a plane. The size is in world units, so it shrinks with the
+   camera; captions that must stay readable are stage labels instead. */
+.stage-svg .t-13 {
+  font-size: 13px;
+}
+
+.stage-svg .t-22 {
+  font-size: 22px;
+}
+
+.stage-svg .t-strong {
+  fill: var(--text);
+}
+
+.stage-svg .t-body {
+  fill: var(--text3);
+}
+
+.stage-svg .t-soft {
+  fill: var(--muted2);
+}
+
+.stage-svg .t-medium {
+  font-weight: 500;
+}
+
+/* A slab restated darker: the ground things stand on. */
+.slab.is-deep .face-top {
+  fill: var(--panel);
+}
+
+.slab.is-deep .face-left {
+  fill: var(--pane);
+}
+
+.slab.is-deep .face-right {
+  fill: var(--bg);
+}
+
+.wave-ink {
+  fill: var(--wave);
+  fill-opacity: 0.9;
+}
+
+.playhead-line {
+  stroke: var(--play);
+  stroke-width: 1;
+}
+
+.playhead-curtain {
+  fill: var(--play);
+  fill-opacity: 0.06;
+  stroke: var(--play);
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+}
+
+.ann-box {
+  fill: var(--ink);
+  fill-opacity: 0.12;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+
+/* An annotation carried by something that is not its own sheet: no tint. */
+.ann-outline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+
+/* A shape nobody has confirmed yet. */
+.ann.is-pending .ann-box {
+  stroke-dasharray: 4 3;
+}
+
+.ann-chip {
+  fill: var(--ink);
+}
+
+.stage-svg .ann-text {
+  fill: #0d0c0e;
+  font-size: 9px;
+}
+
+.label-dot {
+  fill: var(--text4);
+}
+
+.label-leader {
+  stroke: var(--faint);
+  stroke-width: 1;
+}
+
+/* A caption stands wherever its point is, often across an edge of the
+   drawing. An outline in the pane's colour keeps the line out of the words. */
+.stage-svg .label-text,
+.stage-svg .label-sub {
+  paint-order: stroke;
+  stroke: var(--pane);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.stage-svg .label-text {
+  font-size: 12px;
+  fill: var(--text3);
+}
+
+.stage-svg .label-sub {
+  font-size: 11px;
+  fill: var(--text4);
+}
+
+/* The name closes the page in outline and fades out at its base. It runs from
+   the gutter to the right edge of the command blocks, so its right padding
+   repeats the column, max-width and padding of .steps. The viewBox is cut to the ink of the letters, and textLength holds the
+   word to that width when another typeface stands in. */
+.foot {
+  overflow: hidden;
+  padding: 0 calc(max(0px, 100% * 7 / 12 - 760px) + 16px) var(--gutter) var(--gutter);
+  background: var(--panel);
+}
+
+.foot-word {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.foot-word text {
+  fill: none;
+  stroke: var(--muted2);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+  font-family: var(--font-ui);
+  font-size: 200px;
+  font-weight: 700;
+}
+
+/* Narrow: the header keeps only the link out, and the section below the
+   drawing becomes one column. */
+@media (max-width: 899px) {
+  body {
+    font-size: 16px;
+  }
+
+  .nav a:not(.nav-out) {
+    display: none;
+  }
+
+  .stage-bar {
+    height: 34px;
+    gap: 10px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  .stage-meta {
+    display: none;
+  }
+
+  .quick-inner {
+    display: block;
+    padding: 0 var(--gutter);
+  }
+
+  .quick-inner > .eyebrow,
+  .quick-text {
+    padding: 0;
+  }
+
+  .steps {
+    max-width: none;
+    margin-top: 28px;
+    padding-right: 0;
+  }
+
+  .foot {
+    padding-right: var(--gutter);
+  }
+
+  .terminal pre {
+    font-size: 12.5px;
+  }
+}
+
+/* Stacked: a narrow window that is not clearly wider than tall has the pane
+   pinned under the header, and the copy scrolls beneath it. The script reads
+   the same condition (`stacked` in stage.js). */
+@media (max-width: 559px), (max-width: 899px) and (max-aspect-ratio: 6/5) {
+  .js .chapters {
+    display: block;
+  }
+
+  /* The pane is short here, so the last chapter has passed the reading line
+     well before the column ends. */
+  .js .copy {
+    padding-bottom: 0;
+  }
+
+  html {
+    --stage-height: min(46vh, 108vw);
+  }
+
+  @supports (height: 1svh) {
+    html {
+      --stage-height: min(46svh, 108vw);
+    }
+  }
+
+  /* An anchor has to clear the pinned pane as well as the header. */
+  html.js {
+    scroll-padding-top: calc(var(--header-height) + var(--stage-height));
+  }
+
+  .js .stage {
+    z-index: 10;
+    height: var(--stage-height);
+    padding: 0;
+    background: var(--bg);
+  }
+
+  .stage-frame {
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+
+  .js .chapter {
+    min-height: calc(var(--span, 1) * 62vh);
+    min-height: calc(var(--span, 1) * 62svh);
+  }
+
+  /* The band under the pane stands in for the window: words that fit it are
+     held at its top, against the drawing, and taller ones by their last
+     lines. */
+  .js .pin {
+    justify-content: flex-start;
+    min-height: calc(100vh - var(--header-height) - var(--stage-height));
+    min-height: calc(100svh - var(--header-height) - var(--stage-height));
+    padding: 32px 0 44px;
+  }
+}
+
+/* A narrow window that is clearly wider than tall, such as a phone on its
+   side, keeps the drawing beside the copy: stacked, the pane would be a strip. */
+@media (min-width: 560px) and (max-width: 899px) and (min-aspect-ratio: 1201/1000) {
+  :root {
+    --gutter: 20px;
+  }
+
+  .js .chapters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .js .stage {
+    padding: 10px 10px 10px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
